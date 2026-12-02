@@ -25,3 +25,4 @@ while running == True:
                 elif Paused == True:
                     pygame.mixer.music.unpause()    
                     Paused = False
+
