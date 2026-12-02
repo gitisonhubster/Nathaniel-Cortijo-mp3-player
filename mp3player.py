@@ -1,10 +1,8 @@
 import pygame
-import tkinter as tk
 pygame.mixer.init()
 pygame.display.init()
-pygame.display.set_mode(size=(400, 800))
-if pygame.mixer.get_init is None:
-    print("none")
+pygame.display.set_mode((400, 800), pygame.RESIZABLE )
+pygame.display.set_caption("Marcus Peterson Tres Player")
 pygame.mixer.music.load('Union_Dixie_Trap_Remix.mp3')
 pygame.mixer.music.set_volume(1.0)
 pygame.mixer.music.play(1)
