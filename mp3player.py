@@ -2,9 +2,9 @@ import pygame
 pygame.mixer.init()
 pygame.display.init()
 im = []
-scron = pygame.display.set_mode((400, 800), pygame.RESIZABLE, pygame.FULLSCREEN )
+scron = pygame.display.set_mode((800, 800))
 pygame.display.set_caption("Marcus Peterson Tres Player")
-pygame.mixer.music.load('Union_Dixie_Trap_Remix.mp3')
+pygame.mixer.music.load('Union_Dixie_Trap_Remix.mp3') 
 im.append(pygame.image.load("Screenshot20261123095326.png"))
 pygame.mixer.music.set_volume(1.0)
 pygame.mixer.music.play(1)
