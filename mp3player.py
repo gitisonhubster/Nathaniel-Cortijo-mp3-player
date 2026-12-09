@@ -1,16 +1,31 @@
 import pygame
 pygame.mixer.init()
 pygame.display.init()
-im = []
+playlist = [
+    {
+        "Song" : 'Union_Dixie_Trap_Remix.mp3' ,
+        "Title" : "Union Dixie Trap Remix" ,
+        "Image" : pygame.image.load("Screenshot20261123095326.png") , 
+    },
+    {
+        "Song" : 'PokémonWindsandPokémonWaves_MainThemeRecording__BehindtheScenes_.mp3' ,
+        "Title" : "Pokemon Winds And Waves" ,
+        "Image" : pygame.image.load("Screenshot20261123095420.png") , 
+    }
+]
 scron = pygame.display.set_mode((800, 800))
 pygame.display.set_caption("Marcus Peterson Tres Player")
-pygame.mixer.music.load('Union_Dixie_Trap_Remix.mp3') 
-im.append(pygame.image.load("Screenshot20261123095326.png"))
 pygame.mixer.music.set_volume(1.0)
-pygame.mixer.music.play(1)
 Paused = False
 
-scron.blit(im[0],(0,0))
+current_song = 0
+
+def playsong():
+    pygame.mixer.music.load(playlist[current_song]["Song"])
+    pygame.mixer.music.play(current_song)
+    scron.blit(playlist[current_song]["Image"],(0,0))
+
+playsong()
 
 pygame.display.flip()
 
