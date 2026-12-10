@@ -17,14 +17,15 @@ scron = pygame.display.set_mode((800, 800))
 pygame.display.set_caption("Marcus Peterson Tres Player")
 pygame.mixer.music.set_volume(1.0)
 Paused = False
-
-current_song = 0
+scron.fill((255, 255, 255))
 
 def playsong():
     pygame.mixer.music.load(playlist[current_song]["Song"])
     pygame.mixer.music.play(current_song)
     scron.blit(playlist[current_song]["Image"],(0,0))
+    pygame.display.flip()
 
+current_song = 0
 playsong()
 
 pygame.display.flip()
@@ -43,7 +44,10 @@ while running == True:
                 elif Paused == True:
                     pygame.mixer.music.unpause()    
                     Paused = False
-        if event.type == pygame.VIDEORESIZE:
-            pygame.display.flip
-
+            if event.key == pygame.K_RIGHT:
+                current_song += 1
+                playsong()
+            if event.key == pygame.K_LEFT:
+                current_song -= 1
+                playsong()
 
