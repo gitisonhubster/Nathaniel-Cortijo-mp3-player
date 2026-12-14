@@ -1,6 +1,7 @@
 import pygame
 pygame.mixer.init()
 pygame.display.init()
+pygame.font.init()
 playlist = [
     {
         "Song" : 'Union_Dixie_Trap_Remix.mp3' ,
@@ -13,15 +14,22 @@ playlist = [
         "Image" : pygame.image.load("Screenshot20261123095420.png") , 
     }
 ]
-scron = pygame.display.set_mode((800, 800))
+x = 80*10
+y = 80 * 10 
+scron = pygame.display.set_mode((x/800 * 800, x/800 * 800))
 pygame.display.set_caption("Marcus Peterson Tres Player")
 pygame.mixer.music.set_volume(1.0)
 Paused = False
 scron.fill((255, 255, 255))
+font = pygame.font.Font('freesansbold.ttf', 32)
+text = font.render('GeeksForGeeks', True, 78, 49)
+textRect = text.get_rect()
+textRect.center = (x // 2, y // 2)
 
 def playsong():
     pygame.mixer.music.load(playlist[current_song]["Song"])
     pygame.mixer.music.play(current_song)
+    scron.fill((255, 255, 255))
     scron.blit(playlist[current_song]["Image"],(0,0))
     pygame.display.flip()
 
@@ -45,9 +53,10 @@ while running == True:
                     pygame.mixer.music.unpause()    
                     Paused = False
             if event.key == pygame.K_RIGHT:
-                current_song += 1
-                playsong()
+                if current_song + 1 <= len(playlist) - 1:
+                    current_song += 1
+                    playsong()
             if event.key == pygame.K_LEFT:
-                current_song -= 1
-                playsong()
-
+                if current_song - 1 >= 0:
+                    current_song -= 1
+                    playsong()
