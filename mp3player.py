@@ -17,14 +17,13 @@ playlist = [
 x = 80*10
 y = 80 * 10 
 scron = pygame.display.set_mode((x/800 * 800, x/800 * 800))
-pygame.display.set_caption("Marcus Peterson Tres Player")
+pygame.display.set_caption("Marcus Peterson Tres Player") 
 pygame.mixer.music.set_volume(1.0)
 Paused = False
 scron.fill((255, 255, 255))
-font = pygame.font.Font('freesansbold.ttf', 32)
-text = font.render('GeeksForGeeks', True, 78, 49)
-textRect = text.get_rect()
-textRect.center = (x // 2, y // 2)
+smallfont = pygame.font.SysFont('Corbel',35)
+color = (255,255,255)
+text = smallfont.render('quit' , True , color)
 
 def playsong():
     pygame.mixer.music.load(playlist[current_song]["Song"])
@@ -42,6 +41,7 @@ running = True
 
 while running == True:
     for event in pygame.event.get():
+        mouse = pygame.mouse.get_pos()
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
@@ -60,3 +60,18 @@ while running == True:
                 if current_song - 1 >= 0:
                     current_song -= 1
                     playsong()
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if x/2 <= mouse[0] <= x/2 and y/2 <= mouse[1] <= y/2-140:
+                    pygame.quit
+                 
+    if width/2 <= mouse[0] <= width/2+140 and height/2 <= mouse[1] <= height/2+40:
+        pygame.draw.rect(screen,color_light,[width/2,height/2,140,40])
+        
+    else:
+        pygame.draw.rect(screen,color_dark,[width/2,height/2,140,40])
+    
+    # superimposing the text onto our button
+    screen.blit(text , (width/2+50,height/2))
+    
+    # updates the frames of the game
+    pygame.display.update()
