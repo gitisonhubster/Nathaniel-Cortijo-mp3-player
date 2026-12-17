@@ -23,27 +23,32 @@ Paused = False
 scron.fill((255, 255, 255))
 smallfont = pygame.font.SysFont('Corbel',35)
 color = (255,0,255)
-text = smallfont.render('quit' , True , color)
-
 
 button_location = []
 
-def begin_button(bx,by,button_color,button_name):
-    pygame.draw.rect(scron,button_color,[bx,by,140,40])
+def begin_button(bx,by,button_color1,button_color2,button_color3,button_name,width,height):
+    button_color = (button_color1,button_color2,button_color3)
+    text_color = (button_color1,0,button_color3)
+    pygame.draw.rect(scron,button_color,[bx,by,width,height])
+    scron.blit( smallfont.render(button_name , True , text_color) , (bx+width/2,by))
     button_location.append(
         {
             "Name":button_name ,
             "locationx":bx , 
             "locationy":by ,
+            "locationwidth" : width,
+            "locationheight" : height
         }
     )
 
 def button_click(Name):
-    for i in button_location:
-        if "Name" == Name:
-            cx = "locationx"
-            cy = "locationy"
-    if x/2 <= mouse[0] <= x/2+140 and y/2 <= mouse[1] <= y/2+40:
+    for i in range(len(button_location)):
+        if button_location[i]["Name"] == Name:
+            cx = button_location[i]["locationx"]
+            cy = button_location[i]["locationy"]
+            cwidth = button_location[i]["locationwidth"]
+            cheight = button_location[i]["locationheight"]
+    if cx <= mouse[0] <= cx+cwidth and cy <= mouse[1] <= cy+cheight:
         return True
 
 
@@ -52,7 +57,9 @@ def playsong():
     pygame.mixer.music.play(current_song)
     scron.fill((255, 255, 255))
     scron.blit(playlist[current_song]["Image"],(0,0))
-    begin_button(x/2,y/2,color,'quit')
+    begin_button(x/2,y/2,255,100,255,'quit',140,40)
+    for i in range(len(playlist)):
+        begin_button(x - 250,y/2 + i * y/2/len(playlist),255,100,255,playlist[i]["Song"],140,40)
     pygame.display.flip()
 
 current_song = 0
@@ -84,11 +91,12 @@ while running == True:
                     current_song -= 1
                     playsong()
         if event.type == pygame.MOUSEBUTTONDOWN:
-                if x/2 <= mouse[0] <= x/2+140 and y/2 <= mouse[1] <= y/2+40:
+                if button_click('quit') == True:
                     running = False
-                 
-    # superimposing the text onto our button
-    scron.blit(text , (x/2+50,y/2))
-    
-    # updates the frames of the game
+                for i in range(len(playlist)):
+                    if button_click(playlist[i]["Song"]) == True:
+                        current_song = i
+                        playsong()
+
+
     pygame.display.update()
