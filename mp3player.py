@@ -12,6 +12,11 @@ playlist = [
         "Song" : 'PokémonWindsandPokémonWaves_MainThemeRecording__BehindtheScenes_.mp3' ,
         "Title" : "Pokemon Winds And Waves" ,
         "Image" : pygame.image.load("Screenshot20261123095420.png") , 
+    },
+        {
+        "Song" : 'FreeBirdEurobeatRemix.mp3' ,
+        "Title" : "Free Bird Eurobeat" ,
+        "Image" : pygame.image.load("Free_Bird_Eurobeat_Screenshot.png") , 
     }
 ]
 x = 80*10
@@ -29,14 +34,18 @@ button_location = []
 def begin_button(bx,by,button_color1,button_color2,button_color3,button_name,width,height):
     button_color = (button_color1,button_color2,button_color3)
     text_color = (button_color1,0,button_color3)
-    pygame.draw.rect(scron,button_color,[bx,by,width,height])
-    scron.blit( smallfont.render(button_name , True , text_color) , (bx+width/2,by))
+    if len(button_name) > 10:
+        fwidth = width + len(button_name)*15
+    else:
+       fwidth = width
+    pygame.draw.rect(scron,button_color,[bx,by,fwidth,height])
+    scron.blit( smallfont.render(button_name , True , text_color) , (bx,by))
     button_location.append(
         {
             "Name":button_name ,
             "locationx":bx , 
             "locationy":by ,
-            "locationwidth" : width,
+            "locationwidth" : fwidth,
             "locationheight" : height
         }
     )
@@ -60,6 +69,9 @@ def playsong():
     begin_button(x/2,y/2,255,100,255,'quit',140,40)
     for i in range(len(playlist)):
         begin_button(x - 250,y/2 + i * y/2/len(playlist),255,100,255,playlist[i]["Song"],140,40)
+    begin_button(x/2 - 350,y/2,255,100,255,'pause',140,40)
+    begin_button(x/2 -300,y/2 + 200,255,100,255,'previous',140,40)
+    begin_button(x/2 - 100,y/2 + 200,255,100,255,'next',140,40)
     pygame.display.flip()
 
 current_song = 0
@@ -96,6 +108,21 @@ while running == True:
                 for i in range(len(playlist)):
                     if button_click(playlist[i]["Song"]) == True:
                         current_song = i
+                        playsong()
+                if button_click('pause') == True:
+                    if Paused == False:
+                        pygame.mixer.music.pause()
+                        Paused = True
+                    elif Paused == True:
+                        pygame.mixer.music.unpause()    
+                        Paused = False
+                if button_click('next') == True:
+                    if current_song + 1 <= len(playlist) - 1:
+                        current_song += 1
+                        playsong()
+                if button_click('previous') == True:
+                    if current_song - 1 >= 0:
+                        current_song -= 1
                         playsong()
 
 
